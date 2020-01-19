@@ -1,6 +1,7 @@
 "use strict";
-{
-  const Uint1Array = require('./index.js');
+  import assert from 'assert';
+  import Uint1Array from './index.js';
+
   const TESTS = [
     [ 'sort', '0001111111' ],
     [ 'reverse', '0111111010' ],
@@ -17,6 +18,8 @@
     test_readme_1();
     test_readme_2();
     test_readme_3();
+    test_constructor();
+    console.log("Tests pass.");
   }
 
   function test_display() {
@@ -92,4 +95,9 @@
     const result = target[method](...args);
     return result.join('');
   }
-}
+
+  function test_constructor() {
+    const x = new Uint8Array([21, 32]);
+    const y = new Uint1Array(x);
+    assert.strictEqual(y+'', 'Uint1Array [ 1, 0 ]');
+  }

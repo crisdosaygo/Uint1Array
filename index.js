@@ -1,5 +1,3 @@
-"use strict";
-{
   const TYPED_ARRAYS = new Set([
     "Uint1Array",
     "Int8Array",
@@ -94,7 +92,7 @@
       }
     }
 
-    class Uint1Array {
+    export default class Uint1Array {
       // Uint1Array constructor
 
         constructor( arg , byteOffset = 0, byteLength = null ) {
@@ -397,7 +395,11 @@
     }
 
     function toBit( thing ) {
-      return !! thing ? 1 : 0;
+      if ( typeof thing == "number" && ! Number.isNaN(thing) ) {
+        return thing % 2;
+      } else {
+        return new Boolean(thing).valueOf();
+      }
     }
 
     function resolveTypeName( thing ) {
@@ -407,7 +409,3 @@
       return tname;
     }
 
-  // Node or browser, either is fine
-
-  try { module.exports = Uint1Array; } catch( e ) { Object.assign( self, { Uint1Array } ); }
-}
